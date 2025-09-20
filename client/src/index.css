@@ -83,7 +83,7 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   
-  * {
+  *:not(.project-card):not(.tech-icon):not(.skill-progress) {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 

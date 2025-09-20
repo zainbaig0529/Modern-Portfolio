@@ -66,78 +66,79 @@ export function ProjectsSection() {
             {projects?.map((project, index) => (
               <div
                 key={project.id}
-                className={`project-card glassmorphic rounded-xl p-6 reveal-text ${hasIntersected ? "revealed" : ""}`}
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="project-card glassmorphic rounded-xl p-6"
                 data-testid={`project-card-${project.id}`}
               >
-                <div className="mb-4 relative overflow-hidden rounded-lg">
-                  <img
-                    src={project.imageUrl}
-                    alt={`${project.title} - ${project.description}`}
-                    className="w-full h-48 object-cover transition-transform hover:scale-110"
-                    data-testid={`project-image-${project.id}`}
-                  />
-                </div>
-                
-                <h3 className="text-xl font-semibold mb-2" data-testid={`project-title-${project.id}`}>
-                  {project.title}
-                </h3>
-                
-                <p className="text-muted-foreground mb-4 text-sm leading-relaxed" data-testid={`project-description-${project.id}`}>
-                  {project.description}
-                </p>
-                
-                <div className="flex justify-between items-center">
-                  <div className="flex flex-wrap gap-2" data-testid={`project-technologies-${project.id}`}>
-                    {project.technologies?.slice(0, 2).map((tech) => (
-                      <Badge key={tech} variant="secondary" className="text-xs">
-                        {tech}
-                      </Badge>
-                    ))}
+                <div className={`reveal-text ${hasIntersected ? "revealed" : ""}`} style={{ animationDelay: `${index * 0.1}s` }}>
+                  <div className="mb-4 relative overflow-hidden rounded-lg">
+                    <img
+                      src={project.imageUrl}
+                      alt={`${project.title} - ${project.description}`}
+                      className="w-full h-48 object-cover transition-transform hover:scale-110"
+                      data-testid={`project-image-${project.id}`}
+                    />
                   </div>
                   
-                  <div className="flex space-x-2">
-                    {project.githubUrl && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        asChild
-                        className="hover:text-primary transition-colors"
-                        data-testid={`project-github-${project.id}`}
-                      >
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View ${project.title} on GitHub`}
-                        >
-                          <Github className="h-4 w-4" />
-                        </a>
-                      </Button>
-                    )}
+                  <h3 className="text-xl font-semibold mb-2" data-testid={`project-title-${project.id}`}>
+                    {project.title}
+                  </h3>
+                  
+                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed" data-testid={`project-description-${project.id}`}>
+                    {project.description}
+                  </p>
+                  
+                  <div className="flex justify-between items-center">
+                    <div className="flex flex-wrap gap-2" data-testid={`project-technologies-${project.id}`}>
+                      {project.technologies?.slice(0, 2).map((tech) => (
+                        <Badge key={tech} variant="secondary" className="text-xs">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
                     
-                    {project.liveUrl && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        asChild
-                        className="hover:text-primary transition-colors"
-                        data-testid={`project-live-${project.id}`}
-                      >
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View ${project.title} live demo`}
+                    <div className="flex space-x-2">
+                      {project.githubUrl && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          asChild
+                          className="hover:text-primary transition-colors"
+                          data-testid={`project-github-${project.id}`}
                         >
-                          {project.liveUrl.includes('.pdf') ? (
-                            <FileText className="h-4 w-4" />
-                          ) : (
-                            <ExternalLink className="h-4 w-4" />
-                          )}
-                        </a>
-                      </Button>
-                    )}
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View ${project.title} on GitHub`}
+                          >
+                            <Github className="h-4 w-4" />
+                          </a>
+                        </Button>
+                      )}
+                      
+                      {project.liveUrl && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          asChild
+                          className="hover:text-primary transition-colors"
+                          data-testid={`project-live-${project.id}`}
+                        >
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View ${project.title} live demo`}
+                          >
+                            {project.liveUrl.includes('.pdf') ? (
+                              <FileText className="h-4 w-4" />
+                            ) : (
+                              <ExternalLink className="h-4 w-4" />
+                            )}
+                          </a>
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

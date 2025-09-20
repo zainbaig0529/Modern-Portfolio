@@ -41,7 +41,7 @@ export class MemStorage implements IStorage {
         description: "University marketplace application for students to buy and sell items within campus community.",
         imageUrl: "https://zainbaig.netlify.app/cougar.gif",
         technologies: ["React", "Node.js", "MongoDB", "Express"],
-        githubUrl: "https://github.com/joshbatac/t13-proj",
+        githubUrl: "https://github.com/zainbaig0529/marketplace-app",
         liveUrl: null,
         order: 1
       },
