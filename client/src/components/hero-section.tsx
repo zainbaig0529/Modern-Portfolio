@@ -57,14 +57,14 @@ export function HeroSection() {
             </span>
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground typewriter mb-8" data-testid="hero-subtitle">
-            A recent graduate exploring the vast world of tech
+            Software Engineer • Full-Stack Developer • Problem Solver
           </p>
         </div>
 
         <div className="glassmorphic rounded-lg p-8 inline-block">
           <div className={`reveal-text ${hasIntersected ? "revealed" : ""}`}>
             <p className="text-lg mb-6" data-testid="hero-description">
-              Full-Stack Developer & Tech Enthusiast
+              Passionate about building scalable applications and delivering exceptional user experiences
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button
