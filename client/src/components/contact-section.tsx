@@ -67,10 +67,10 @@ export function ContactSection() {
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-16">
           <h2 className={`text-4xl md:text-6xl font-bold mb-4 reveal-text ${hasIntersected ? "revealed" : ""}`} data-testid="contact-title">
-            Let's Work Together
+            Let's Connect
           </h2>
           <p className={`text-xl text-muted-foreground reveal-text ${hasIntersected ? "revealed" : ""}`} data-testid="contact-subtitle">
-            Have a project in mind? Let's discuss how we can collaborate.
+            Interested in discussing opportunities? I'd love to hear from you.
           </p>
         </div>
 
