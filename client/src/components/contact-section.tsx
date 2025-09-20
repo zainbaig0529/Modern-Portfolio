@@ -170,7 +170,7 @@ export function ContactSection() {
             data-testid="link-email"
           >
             <a
-              href="mailto:zainbaig0529@gmail.com"
+              href="mailto:zain.baig0529@gmail.com"
               aria-label="Send email to Zain"
             >
               <Mail className="h-6 w-6" />
