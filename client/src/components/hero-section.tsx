@@ -76,6 +76,22 @@ export function HeroSection() {
                 View Projects
               </Button>
               <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-border hover:bg-muted hover:scale-105 transition-transform"
+                data-testid="button-download-resume"
+              >
+                <a
+                  href="https://zainbaig.netlify.app/ZainBaigResume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  Download Resume
+                </a>
+              </Button>
+              <Button
                 onClick={scrollToContact}
                 variant="outline"
                 size="lg"
