@@ -87,6 +87,43 @@ export function ContactSection() {
           <p className={`text-xs text-muted-foreground/60 mt-1 reveal-text ${hasIntersected ? "revealed" : ""}`}>
             Note: First-time setup requires email verification, then all future messages come through automatically.
           </p>
+
+          {/* Contact Links */}
+          <div className={`flex justify-center space-x-6 mt-8 reveal-text ${hasIntersected ? "revealed" : ""}`} data-testid="contact-links">
+            <Button
+              variant="ghost"
+              size="lg"
+              asChild
+              className="glassmorphic p-4 hover:scale-110 transition-transform"
+              data-testid="link-github"
+            >
+              <a
+                href="https://github.com/zainbaig0529"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Zain's GitHub profile"
+              >
+                <Github className="h-6 w-6" />
+              </a>
+            </Button>
+            
+            <Button
+              variant="ghost"
+              size="lg"
+              asChild
+              className="glassmorphic p-4 hover:scale-110 transition-transform"
+              data-testid="link-linkedin"
+            >
+              <a
+                href="https://linkedin.com/in/zain-baig"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Zain's LinkedIn profile"
+              >
+                <Linkedin className="h-6 w-6" />
+              </a>
+            </Button>
+          </div>
         </div>
 
         {/* Contact Form */}
@@ -174,58 +211,6 @@ export function ContactSection() {
             </Button>
           </div>
         </form>
-
-        {/* Contact Links */}
-        <div className={`flex justify-center space-x-6 mt-8 reveal-text ${hasIntersected ? "revealed" : ""}`} data-testid="contact-links">
-          <Button
-            variant="ghost"
-            size="lg"
-            asChild
-            className="glassmorphic p-4 hover:scale-110 transition-transform"
-            data-testid="link-email"
-          >
-            <a
-              href="mailto:zain.baig0529@gmail.com"
-              aria-label="Send email to Zain"
-            >
-              <Mail className="h-6 w-6" />
-            </a>
-          </Button>
-          
-          <Button
-            variant="ghost"
-            size="lg"
-            asChild
-            className="glassmorphic p-4 hover:scale-110 transition-transform"
-            data-testid="link-github"
-          >
-            <a
-              href="https://github.com/zainbaig0529"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit Zain's GitHub profile"
-            >
-              <Github className="h-6 w-6" />
-            </a>
-          </Button>
-          
-          <Button
-            variant="ghost"
-            size="lg"
-            asChild
-            className="glassmorphic p-4 hover:scale-110 transition-transform"
-            data-testid="link-linkedin"
-          >
-            <a
-              href="https://linkedin.com/in/zain-baig"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit Zain's LinkedIn profile"
-            >
-              <Linkedin className="h-6 w-6" />
-            </a>
-          </Button>
-        </div>
       </div>
     </section>
   );
