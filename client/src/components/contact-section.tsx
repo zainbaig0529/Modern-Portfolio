@@ -28,33 +28,30 @@ export function ContactSection() {
     },
   });
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: InsertContact) => {
-      const response = await apiRequest("POST", "/api/contact", data);
-      return response.json();
-    },
-    onSuccess: (data) => {
-      toast({
-        title: "Message Sent!",
-        description: data.message,
-        variant: "default",
-      });
-      form.reset();
-      setIsSubmitting(false);
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
-      setIsSubmitting(false);
-    },
-  });
-
   const onSubmit = (data: InsertContact) => {
     setIsSubmitting(true);
-    contactMutation.mutate(data);
+    
+    // Create pre-filled email
+    const subject = encodeURIComponent(`Portfolio Contact: ${data.subject}`);
+    const body = encodeURIComponent(
+      `Hi Zain,\n\nName: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}\n\nBest regards,\n${data.name}`
+    );
+    
+    const mailtoLink = `mailto:zain.baig0529@gmail.com?subject=${subject}&body=${body}`;
+    
+    // Open email client
+    window.open(mailtoLink, '_blank');
+    
+    // Show success message
+    toast({
+      title: "Opening Email Client",
+      description: "Your email client should open with a pre-filled message. Please send the email to complete your inquiry.",
+      variant: "default",
+    });
+    
+    // Reset form
+    form.reset();
+    setIsSubmitting(false);
   };
 
   return (
