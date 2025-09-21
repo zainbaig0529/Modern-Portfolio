@@ -28,30 +28,42 @@ export function ContactSection() {
     },
   });
 
-  const onSubmit = (data: InsertContact) => {
+  const onSubmit = async (data: InsertContact) => {
     setIsSubmitting(true);
     
-    // Create pre-filled email
-    const subject = encodeURIComponent(`Portfolio Contact: ${data.subject}`);
-    const body = encodeURIComponent(
-      `Hi Zain,\n\nName: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}\n\nBest regards,\n${data.name}`
-    );
-    
-    const mailtoLink = `mailto:zain.baig0529@gmail.com?subject=${subject}&body=${body}`;
-    
-    // Open email client
-    window.open(mailtoLink, '_blank');
-    
-    // Show success message
-    toast({
-      title: "Opening Email Client",
-      description: "Your email client should open with a pre-filled message. Please send the email to complete your inquiry.",
-      variant: "default",
-    });
-    
-    // Reset form
-    form.reset();
-    setIsSubmitting(false);
+    try {
+      const formData = new FormData();
+      formData.append('name', data.name);
+      formData.append('email', data.email);
+      formData.append('subject', data.subject);
+      formData.append('message', data.message);
+      formData.append('_replyto', data.email);
+      formData.append('_subject', `Portfolio Contact: ${data.subject}`);
+      
+      const response = await fetch("https://formsubmit.co/zain.baig0529@gmail.com", {
+        method: "POST",
+        body: formData
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for your message! I'll get back to you soon.",
+          variant: "default",
+        });
+        form.reset();
+      } else {
+        throw new Error("Failed to send message");
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
