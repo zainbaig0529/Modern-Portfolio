@@ -81,6 +81,12 @@ export function ContactSection() {
           <p className={`text-xl text-muted-foreground reveal-text ${hasIntersected ? "revealed" : ""}`} data-testid="contact-subtitle">
             Interested in discussing opportunities? I'd love to hear from you.
           </p>
+          <p className={`text-sm text-muted-foreground/80 mt-2 reveal-text ${hasIntersected ? "revealed" : ""}`}>
+            Messages are sent directly to my email - I typically respond within 24 hours.
+          </p>
+          <p className={`text-xs text-muted-foreground/60 mt-1 reveal-text ${hasIntersected ? "revealed" : ""}`}>
+            Note: First-time setup requires email verification, then all future messages come through automatically.
+          </p>
         </div>
 
         {/* Contact Form */}
