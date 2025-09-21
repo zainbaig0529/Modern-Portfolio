@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Github, Linkedin } from "lucide-react";
 import { ParticlesBackground } from "./particles-background";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 
@@ -99,6 +100,40 @@ export function HeroSection() {
                 data-testid="button-get-in-touch"
               >
                 Get In Touch
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-border hover:bg-muted hover:scale-105 transition-transform"
+                data-testid="button-github"
+              >
+                <a
+                  href="https://github.com/zainbaig0529"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  <Github className="h-4 w-4" />
+                  GitHub
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-border hover:bg-muted hover:scale-105 transition-transform"
+                data-testid="button-linkedin"
+              >
+                <a
+                  href="https://linkedin.com/in/zain-baig"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  <Linkedin className="h-4 w-4" />
+                  LinkedIn
+                </a>
               </Button>
             </div>
           </div>
