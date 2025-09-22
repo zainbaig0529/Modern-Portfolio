@@ -126,7 +126,7 @@ export function HeroSection() {
                 data-testid="button-linkedin"
               >
                 <a
-                  href="https://linkedin.com/in/zain-baig"
+                  href="https://www.linkedin.com/in/zain-baig1/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
