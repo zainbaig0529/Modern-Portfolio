@@ -84,7 +84,7 @@ export function HeroSection() {
                 data-testid="button-download-resume"
               >
                 <a
-                  href="https://zainbaig.netlify.app/2ndDeliverable.pdf"
+                  href="/ZainBaigResume.docx"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
