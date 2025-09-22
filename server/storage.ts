@@ -48,11 +48,11 @@ export class MemStorage implements IStorage {
       {
         id: "2",
         title: "Modern Portfolio Website",
-        description: "Responsive portfolio website built with React and TypeScript, featuring glassmorphism UI, 3D animations, and dark/light theme switching.",
+        description: "Professional portfolio built with React, TypeScript, and Express.js. Features glassmorphism UI, animated interactions, dark/light themes, and direct recruiter contact system with FormSubmit integration.",
         imageUrl: "https://zainbaig.netlify.app/resume.gif",
-        technologies: ["HTML/CSS", "JavaScript", "GSAP", "Three.js"],
+        technologies: ["React", "TypeScript", "Express.js", "TailwindCSS"],
         githubUrl: "https://github.com/zainbaig0529/Personal-Portfolio",
-        liveUrl: "https://zainbaig.netlify.app/",
+        liveUrl: "https://zain-baig.replit.app/",
         order: 2
       },
       {
