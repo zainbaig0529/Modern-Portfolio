@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, FileText } from "lucide-react";
+import { SiGooglecolab } from "react-icons/si";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import type { Project } from "@shared/schema";
 
@@ -109,9 +110,13 @@ export function ProjectsSection() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`View ${project.title} on GitHub`}
+                            aria-label={`View ${project.title} on ${project.id === "5" ? "Google Colab" : "GitHub"}`}
                           >
-                            <Github className="h-4 w-4" />
+                            {project.id === "5" ? (
+                              <SiGooglecolab className="h-4 w-4" />
+                            ) : (
+                              <Github className="h-4 w-4" />
+                            )}
                           </a>
                         </Button>
                       )}
